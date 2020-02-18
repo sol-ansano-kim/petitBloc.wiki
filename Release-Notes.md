@@ -1,5 +1,27 @@
 # 1.3.0
 
+## New Features
+- Optional port : New option to notify explicitly that the port is not mandatory.
+
+<img src="https://github.com/sol-ansano-kim/petitBloc/wiki/images/optional.png" width="300"><br> 
+```python
+class SomeBlock(Block):
+    def initialize(self):
+        self.addInput(str, "someInput", optional=True)
+```
+- Parameter linking :　Sometimes process may want to use fixed and static options(without duplicating same packet). A linked input port generates an infinite number of packets from the parameter if the port is not connected to another port.
+
+<img src="https://github.com/sol-ansano-kim/petitBloc/wiki/images/linked1.png" width="300"> 
+<img src="https://github.com/sol-ansano-kim/petitBloc/wiki/images/linked2.png" width="300"><br> 
+
+```python
+class SomeBlock(Block):
+    def initialize(self):
+        some_port = self.addInput(str, "someInput")
+        some_param = self.addParam(str, "someParam")
+        some_port.linkParam(some_param)
+```
+
 ## Public API Changes
 - Added python interfaces <br>
 ```python
@@ -13,24 +35,6 @@ GetBlocks(path)
 QueryScene(path)
 ```
 - SubprocessWorker provides outputs and errors function
-
-## New Features
-- Optional port : New option to notify explicitly that the port is not mandatory.
-```python
-class SomeBlock(Block):
-    def initialize(self):
-        self.addInput(str, "someInput", optional=True)
-```
-
-- Parameter linking :　Sometimes process may want to use fixed and static options(without duplicating same packet). A linked input port generates an infinite number of packets from the parameter if the port is not connected to another port.
-
-```python
-class SomeBlock(Block):
-    def initialize(self):
-        some_port = self.addInput(str, "someInput")
-        some_param = self.addParam(str, "someParam")
-        some_port.linkParam(some_param)
-```
 
 ## Block Changes
 - Packet duplicator blocks : Repeat, DuplicateFlow
