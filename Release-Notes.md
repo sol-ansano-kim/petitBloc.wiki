@@ -1,7 +1,6 @@
-# Release Notes
-## 1.3.0
+# 1.3.0
 
-### Public API Changes
+## Public API Changes
 - Added python interfaces <br>
 ```python
 Version()
@@ -15,13 +14,15 @@ QueryScene(path)
 ```
 - SubprocessWorker provides outputs and errors function
 
-### New Features
+## New Features
 - Optional port : New option to notify explicitly that the port is not mandatory.
 ```python
 class SomeBlock(Block):
     def initialize(self):
         self.addInput(str, "someInput", optional=True)
 ```
+
+
 - Parameter linking :　Sometimes process may want to use fixed and static options(without duplicating same packet). A linked input port generates an infinite number of packets from the parameter if the port is not connected to another port.
 
 ```python
@@ -32,7 +33,7 @@ class SomeBlock(Block):
         some_port.linkParam(some_param)
 ```
 
-### Block Changes
+## Block Changes
 - Packet duplicator blocks : Repeat, DuplicateFlow
 - Name changes : Selector -> Fork, RegexSelector -> RegexFork, CastToFloat -> ToFloat, CastToInt -> ToInt, CastToBool -> ToBool and many ports and parameters. (Will be fixed automatically when scene open)
 - New List blocks : ToList, ListHas, ListSet, ListRemove, ListFormat
@@ -43,12 +44,12 @@ class SomeBlock(Block):
 - New String blocks : StringSplit, StringJoin, StringIsEmpty, StringCompare, StringStrip, StringFormat
 - ContextDict : Generates a dict packet of containing SceneContext values 
 
-### GUI improvements
+## GUI improvements
 - Improve Backdrop handling
 - Default log level is now Warning
 - Packet history viewer scrolls per pixel
 - Boolean type parameter support expression by mouse right click
 - Improve the appearance of the parameter editor
 
-### Internal
+## Internal
 - using das 0.10.0
