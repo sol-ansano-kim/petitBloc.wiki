@@ -22,7 +22,6 @@ class SomeBlock(Block):
         self.addInput(str, "someInput", optional=True)
 ```
 
-
 - Parameter linking :　Sometimes process may want to use fixed and static options(without duplicating same packet). A linked input port generates an infinite number of packets from the parameter if the port is not connected to another port.
 
 ```python
